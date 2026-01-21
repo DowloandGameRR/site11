@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Online - Valorant Hesap Satış</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>NOVA ONLINE</h1>
+                <span class="subtitle">Valorant Hesap Alışverişi</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link">Ana Sayfa</a>
+                <a href="#accounts" class="nav-link">Hesaplar</a>
+                <a href="#sell" class="nav-link">Hesap Sat</a>
+                <a href="#about" class="nav-link">Hakkımızda</a>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" onclick="showLogin()">Giriş Yap</button>
+                <button class="btn btn-primary" onclick="showRegister()">Kayıt Ol</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Valorant Hesaplarını Güvenle Al & Sat</h2>
+                <p>Türkiye'nin en güvenilir Valorant hesap alışveriş platformu</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="showAccounts()">
+                        <i class="fas fa-shopping-cart"></i> Hesap İncele
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="showSellForm()">
+                        <i class="fas fa-plus"></i> Hesap Sat
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="valorant-card">
+                    <div class="card-header">
+                        <span class="rank">RADIANT</span>
+                        <span class="price">₺2,499</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="agent-icons">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>73 Koleksiyonlu</p>
+                        <p>47 Bıçak</p>
+                        <p>VP: 8,450</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Giriş Yap</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="email" placeholder="E-posta" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Şifre" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Giriş Yap</button>
+                <div class="social-login">
+                    <p>veya</p>
+                    <button type="button" class="btn btn-google" onclick="googleLogin()">
+                        <i class="fab fa-google"></i> Google ile Giriş Yap
+                    </button>
+                </div>
+                <p class="form-footer">
+                    Hesabın yok mu? <a href="#" onclick="showRegister()">Kayıt Ol</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Kayıt Ol</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Kullanıcı Adı" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="E-posta" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Şifre" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Şifre Tekrar" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Kayıt Ol</button>
+                <div class="social-login">
+                    <p>veya</p>
+                    <button type="button" class="btn btn-google" onclick="googleLogin()">
+                        <i class="fab fa-google"></i> Google ile Kayıt Ol
+                    </button>
+                </div>
+                <p class="form-footer">
+                    Zaten hesabın var mı? <a href="#" onclick="showLogin()">Giriş Yap</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sell Account Modal -->
+    <div id="sellModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeModal('sellModal')">&times;</span>
+            <h2>Hesap Satışı Yap</h2>
+            <form id="sellForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Rank</label>
+                        <select required>
+                            <option value="">Seçiniz</option>
+                            <option value="iron">Iron</option>
+                            <option value="bronze">Bronze</option>
+                            <option value="silver">Silver</option>
+                            <option value="gold">Gold</option>
+                            <option value="platinum">Platinum</option>
+                            <option value="diamond">Diamond</option>
+                            <option value="ascendant">Ascendant</option>
+                            <option value="immortal">Immortal</option>
+                            <option value="radiant">Radiant</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fiyat (₺)</label>
+                        <input type="number" placeholder="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Level</label>
+                        <input type="number" placeholder="Hesap levelı" required>
+                    </div>
+                    <div class="form-group">
+                        <label>VP Miktarı</label>
+                        <input type="number" placeholder="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Koleksiyon Sayısı</label>
+                        <input type="number" placeholder="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Bıçak Sayısı</label>
+                        <input type="number" placeholder="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Açıklama</label>
+                    <textarea placeholder="Hesap hakkında detaylı bilgi verin..." rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Ekran Görüntüsü</label>
+                    <input type="file" accept="image/*" multiple>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">İlanı Yayınla</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Accounts Section -->
+    <section id="accounts" class="accounts-section">
+        <div class="container">
+            <h2>Valorant Hesapları</h2>
+            <div class="filters">
+                <select class="filter-select">
+                    <option value="">Tüm Ranklar</option>
+                    <option value="iron">Iron</option>
+                    <option value="bronze">Bronze</option>
+                    <option value="silver">Silver</option>
+                    <option value="gold">Gold</option>
+                    <option value="platinum">Platinum</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="ascendant">Ascendant</option>
+                    <option value="immortal">Immortal</option>
+                    <option value="radiant">Radiant</option>
+                </select>
+                <select class="filter-select">
+                    <option value="">Fiyat Sıralaması</option>
+                    <option value="asc">En Düşük</option>
+                    <option value="desc">En Yüksek</option>
+                </select>
+                <input type="text" class="search-input" placeholder="Hesap ara...">
+            </div>
+            <div class="accounts-grid" id="accountsGrid">
+                <!-- Accounts will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>NOVA ONLINE</h3>
+                    <p>Türkiye'nin en güvenilir Valorant hesap alışveriş platformu</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Hızlı Erişim</h4>
+                    <ul>
+                        <li><a href="#home">Ana Sayfa</a></li>
+                        <li><a href="#accounts">Hesaplar</a></li>
+                        <li><a href="#sell">Hesap Sat</a></li>
+                        <li><a href="#about">Hakkımızda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> destek@novaonline.com</li>
+                        <li><i class="fas fa-phone"></i> +90 555 123 45 67</li>
+                        <li><i class="fas fa-clock"></i> 7/24 Destek</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Sosyal Medya</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Nova Online. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
